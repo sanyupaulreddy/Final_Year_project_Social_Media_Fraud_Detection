@@ -1,0 +1,236 @@
+/* =============================================
+   NAVBAR — Premium Glassmorphism Redesign
+   ============================================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2rem;
+  height: 64px;
+  /* Glassmorphism */
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: background 0.3s ease, border 0.3s ease;
+}
+
+/* Dark mode glass */
+[data-theme="dark"] .navbar {
+  background: rgba(15, 23, 42, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Thin gradient accent line at bottom */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(59, 130, 246, 0.4) 30%,
+      rgba(139, 92, 246, 0.4) 70%,
+      transparent 100%);
+  opacity: 0.7;
+}
+
+/* ── Left: Logo ── */
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+}
+
+/* Logo icon wrapper — gradient pill */
+.logo-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  transition: box-shadow 0.25s ease;
+}
+
+.navbar-logo:hover .logo-icon-wrap {
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+}
+
+/* Keep old logo-image class working if img is used */
+.logo-image {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.logo-text-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.logo-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+}
+
+.logo-tagline {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  line-height: 1;
+}
+
+/* ── Right: Links ── */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 1rem;
+}
+
+/* Base nav link */
+.navbar-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.navbar-links a:hover {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+/* Active nav link — colored pill */
+.navbar-links a.active-link {
+  color: var(--primary);
+  background: rgba(59, 130, 246, 0.08);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .navbar-links a.active-link {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+/* ── Login / Register — styled as buttons ── */
+.nav-btn-login {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: var(--primary) !important;
+  border: 1.5px solid rgba(59, 130, 246, 0.4) !important;
+  padding: 0.38rem 1rem !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+  background: transparent !important;
+}
+
+.nav-btn-login:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+.nav-btn-register {
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #3b82f6, #6d28d9) !important;
+  padding: 0.4rem 1.1rem !important;
+  border-radius: 8px !important;
+  border: none !important;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.3) !important;
+  transition: all 0.2s ease !important;
+}
+
+.nav-btn-register:hover {
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.45) !important;
+  filter: brightness(1.05) !important;
+  transform: translateY(-1px) !important;
+  background: linear-gradient(135deg, #3b82f6, #6d28d9) !important;
+}
+
+/* ── Logout ── */
+.logout-btn {
+  background: transparent;
+  color: #ef4444;
+  border: 1.5px solid rgba(239, 68, 68, 0.3);
+  padding: 0.38rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  margin-left: 0.25rem;
+  box-shadow: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: #ef4444;
+  transform: translateY(-1px);
+  filter: none;
+}
+
+/* ── Theme Toggle ── */
+.theme-toggle {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: none;
+  transition: all 0.2s ease;
+  margin-left: 0.5rem;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-primary);
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: rotate(12deg);
+  filter: none;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+}
